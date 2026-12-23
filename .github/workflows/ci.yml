@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compile with warnings as errors, run the tests, build the jar
+        run: mvn -B verify
+      - name: Keep the books for a month, then try to cheat
+        run: |
+          ledger() { java -jar target/ledger-core.jar shop.journal "$@"; }
+          ledger run examples/month.txt
+          ledger trial-balance; ledger income 2026-12-01 2026-12-31; ledger balance-sheet
+          ledger verify
+          sed -i 's/Takings/Tokings/' shop.journal
+          if ledger verify; then echo "an edit went unnoticed"; exit 1; fi

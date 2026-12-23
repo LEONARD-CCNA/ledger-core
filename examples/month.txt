@@ -1,0 +1,23 @@
+# The first month of a small shop
+account 1000 asset KES "Cash box"
+account 1010 asset KES "M-Pesa till"
+account 1200 asset KES "Stock"
+account 2000 liability KES "Owed to suppliers"
+account 3000 equity KES "Owner's money"
+account 4000 income KES "Sales"
+account 5000 expense KES "Cost of goods sold"
+account 5100 expense KES "Rent"
+account 5200 expense KES "Transport"
+
+transfer 2026-12-01 "Money to start the shop" 3000 1010 80,000
+transfer 2026-12-01 "December rent" 1010 5100 15,000
+transfer 2026-12-02 "Withdrew cash for change" 1010 1000 5,000
+post     2026-12-03 "Stock from the wholesaler, half on credit" 1200 dr 42,000 1010 cr 21,000 2000 cr 21,000
+transfer 2026-12-03 "Pickup from Gikomba" 1000 5200 1,500
+
+# Each day's takings: money in, and the stock that went out
+post 2026-12-05 "Takings" 1000 dr 6,350.50 1010 dr 9,800 4000 cr 16,150.50
+transfer 2026-12-05 "Stock sold" 1200 5000 10,900
+post 2026-12-12 "Takings" 1000 dr 7,120 1010 dr 14,430 4000 cr 21,550
+transfer 2026-12-12 "Stock sold" 1200 5000 14,700
+transfer 2026-12-15 "Paid the wholesaler" 1010 2000 21,000
